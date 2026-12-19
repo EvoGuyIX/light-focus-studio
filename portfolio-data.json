@@ -1,0 +1,135 @@
+{
+  "genres": {
+    "real-estate": {
+      "label": "Real Estate & Property",
+      "page": "real-estate.html"
+    },
+    "weddings-portraits": {
+      "label": "Weddings & Portraits",
+      "page": "weddings-portraits.html"
+    },
+    "commercial-brand": {
+      "label": "Commercial & Brand",
+      "page": "commercial-brand.html"
+    }
+  },
+  "items": [
+    {
+      "id": "property-bedroom",
+      "genre": "real-estate",
+      "subgenre": "interior",
+      "project": "Ventura residence",
+      "src": "assets/breaker-master-bedroom.webp",
+      "alt": "Bright primary bedroom",
+      "caption": "Light, proportion, and a room that feels ready."
+    },
+    {
+      "id": "property-twilight",
+      "genre": "real-estate",
+      "subgenre": "twilight",
+      "project": "Ventura residence",
+      "src": "assets/breaker-twilight.webp",
+      "alt": "Residence at blue-hour twilight",
+      "caption": "Twilight with the practical light left believable."
+    },
+    {
+      "id": "property-blue-kitchen",
+      "genre": "real-estate",
+      "subgenre": "interior",
+      "project": "Residential kitchen",
+      "src": "assets/blue-kitchen.webp",
+      "alt": "Modern blue and white kitchen",
+      "caption": "Clean lines and detail without visual noise."
+    },
+    {
+      "id": "property-character-kitchen",
+      "genre": "real-estate",
+      "subgenre": "interior",
+      "project": "Character residence",
+      "src": "assets/colorful-kitchen.webp",
+      "alt": "Colorful residential kitchen",
+      "caption": "Color, texture, and a sense of how the space lives."
+    },
+    {
+      "id": "property-sunset",
+      "genre": "real-estate",
+      "subgenre": "exterior",
+      "project": "Ventura residence",
+      "src": "assets/breaker-sunset.webp",
+      "alt": "Coastal sunset exterior",
+      "caption": "The exterior frame that gives the listing its first impression."
+    },
+    {
+      "id": "people-celebration",
+      "genre": "weddings-portraits",
+      "subgenre": "wedding",
+      "project": "Celebration coverage",
+      "src": "assets/concept/people-01.webp",
+      "alt": "Wedding celebration",
+      "caption": "Celebration coverage with the room and energy intact."
+    },
+    {
+      "id": "people-warm-portrait",
+      "genre": "weddings-portraits",
+      "subgenre": "portrait",
+      "project": "Portrait session",
+      "src": "assets/concept/people-02.webp",
+      "alt": "Portrait in warm light",
+      "caption": "A portrait shaped by available light and a relaxed direction."
+    },
+    {
+      "id": "people-individual",
+      "genre": "weddings-portraits",
+      "subgenre": "portrait",
+      "project": "Portrait session",
+      "src": "assets/concept/people-03.webp",
+      "alt": "Individual portrait",
+      "caption": "Clean individual portraiture without a manufactured pose."
+    },
+    {
+      "id": "people-event",
+      "genre": "weddings-portraits",
+      "subgenre": "event",
+      "project": "Event coverage",
+      "src": "assets/concept/people-04.webp",
+      "alt": "Celebration portrait",
+      "caption": "People, place, and the atmosphere around them."
+    },
+    {
+      "id": "people-moment",
+      "genre": "weddings-portraits",
+      "subgenre": "wedding",
+      "project": "Wedding coverage",
+      "src": "assets/concept/people-05.webp",
+      "alt": "Wedding moment",
+      "caption": "An unforced moment kept inside the larger story."
+    },
+    {
+      "id": "commercial-overhead",
+      "genre": "commercial-brand",
+      "subgenre": "product",
+      "project": "Safeboard product system",
+      "src": "assets/concept/commercial-01.webp",
+      "alt": "Safeboard product viewed from above",
+      "caption": "A clean overhead view built for product recognition."
+    },
+    {
+      "id": "commercial-detail",
+      "genre": "commercial-brand",
+      "subgenre": "detail",
+      "project": "Safeboard product system",
+      "src": "assets/concept/commercial-03.webp",
+      "alt": "Safeboard edge detail",
+      "caption": "Technical detail that explains material and construction."
+    },
+    {
+      "id": "commercial-grouping",
+      "genre": "commercial-brand",
+      "subgenre": "product-group",
+      "project": "Safeboard product system",
+      "src": "assets/concept/commercial-05.webp",
+      "alt": "Safeboard product grouping",
+      "caption": "A grouped system view for catalog and campaign use."
+    }
+  ]
+}
