@@ -40,3 +40,19 @@
   .portfolio-lightbox-service{grid-column:2;margin-top:4px;white-space:normal}
 }
 @media(prefers-reduced-motion:reduce){.portfolio-lightbox-image,.portfolio-image-link img{animation:none;transition:none}}
+
+/* Shared, uncropped contact sheet. JS supplies proportional widths per row. */
+.portfolio-grid.editorial, .gallery.editorial {
+  --gutter: clamp(8px, 1vw, 18px);
+  display:flex; flex-wrap:wrap; gap:var(--gutter);
+  align-items:flex-start; max-width:1920px; margin-inline:auto;
+}
+.editorial > .portfolio-item, .gallery.editorial > figure:nth-child(n) {
+  position:relative; min-width:0; flex-grow:1; margin:0; overflow:hidden;
+}
+.editorial .portfolio-item > .portfolio-image-link,
+.gallery.editorial figure > .portfolio-link {
+  display:block; position:absolute; inset:0; height:100%; width:100%; cursor:zoom-in;
+}
+.editorial a:focus-visible {outline:3px solid white;outline-offset:-5px}
+.editorial > :is(.portfolio-error,.portfolio-status) {width:100%}

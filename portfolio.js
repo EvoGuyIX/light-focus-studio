@@ -200,6 +200,65 @@
     container.replaceChildren(box);
   }
 
+  // Balance contiguous rows without changing the photographer’s sequence.
+  const phone = matchMedia('(max-width: 650px)');
+  function tile(container) {
+    const items = [...container.children];
+    const n = items.length;
+    if (!n) return;
+    const ratios = items.map(item => {
+      const img = item.querySelector('img');
+      if (img.naturalWidth) item.dataset.ratio = img.naturalWidth / img.naturalHeight;
+      return item.dataset.ratio ? Number(item.dataset.ratio)
+        : item.classList.contains('is-portrait') ? 2/3 : 1.5;
+    });
+    const cost = Array(n + 1).fill(Infinity), end = [];
+    cost[n] = 0;
+    // Work backwards so the final row gets as much consideration as the first.
+    for (let i = n - 1; i >= 0; i--) {
+      let sum = 0;
+      for (let j = i; j < Math.min(n, i + (phone.matches ? 1 : 3)); j++) {
+        sum += ratios[j];
+        if (j > i && ratios[j] / sum < .2) break;
+        const score = cost[j + 1] + Math.log(sum / 2.25) ** 2;
+        if (score < cost[i]) {
+          cost[i] = score;
+          end[i] = j + 1;
+        }
+      }
+    }
+    for (let i = 0; i < n; i = end[i]) {
+      const sum = ratios.slice(i, end[i]).reduce((a,b) => a+b);
+      for (let j = i; j < end[i]; j++) {
+        const fraction = ratios[j] / sum;
+        const style = items[j].style;
+        style.aspectRatio = ratios[j];
+        style.flexBasis = `calc(${fraction * 100}% - ${fraction * (end[i]-i-1)} * var(--gutter) - .1px)`;
+        const photo = items[j].querySelector('img'), sizes = Math.ceil(100 * fraction) + 'vw';
+        if (photo.sizes !== sizes) photo.sizes = sizes;
+      }
+    }
+  }
+
+  function arrange(container) {
+    container.classList.add('editorial');
+    tile(container);
+    let frame;
+    for (const img of container.querySelectorAll('img')) {
+      img.addEventListener('load', () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          if (container.contains(img)) tile(container);
+        });
+      });
+    }
+  }
+  phone.addEventListener('change', () => {
+    document.querySelectorAll('.editorial').forEach(el => {
+      if (el.querySelector('img')) tile(el);
+    });
+  });
+
   function renderMain() {
     if (!grid) return;
     document.querySelectorAll('a[data-genre]').forEach(link => {
@@ -213,23 +272,11 @@
       article.className = 'portfolio-item' + (image.portfolioFeatured ? ' is-featured' : '') + (image.portrait ? ' is-portrait' : '');
       article.id = image.id;
       article.dataset.genre = image.genre;
-      const config = genres[image.genre];
-      const meta = document.createElement('div');
-      meta.className = 'portfolio-item-meta';
-      const category = document.createElement('span');
-      category.textContent = config.label + (image.shoot ? ` · ${image.shoot}` : '');
-      const heading = document.createElement('strong');
-      heading.textContent = description(image);
-      const place = document.createElement('small');
-      place.textContent = [image.development, image.city].filter(Boolean).join(' · ') || image.name || '';
-      const services = document.createElement('a');
-      services.className = 'portfolio-service-link';
-      services.href = config.page + '#work';
-      services.textContent = 'Explore services →';
-      meta.append(category, heading, place, services);
-      article.append(imageLink(image, 'portfolio-image-link', '(max-width: 800px) 100vw, 55vw', index < 2), meta);
+      // The full-screen viewer carries the caption and service link.
+      article.append(imageLink(image, 'portfolio-image-link', '(max-width: 800px) 100vw, 55vw', index < 3));
       return article;
     }));
+    if (visible.length) arrange(grid);
     if (!visible.length) putStatus(grid, 'No photographs are selected for this portfolio yet.', 'portfolio-error');
   }
 
@@ -248,6 +295,7 @@
         }
         return figure;
       }));
+      if (!carousel && entries.length) arrange(feed);
       if (!entries.length) putStatus(feed, 'New work is being selected.', 'portfolio-status');
     });
   }
