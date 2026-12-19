@@ -7,10 +7,6 @@
     "weddings-portraits": {
       "label": "Weddings & Portraits",
       "page": "weddings-portraits.html"
-    },
-    "commercial-brand": {
-      "label": "Commercial & Brand",
-      "page": "commercial-brand.html"
     }
   },
   "items": [
@@ -103,33 +99,6 @@
       "src": "assets/concept/people-05.webp",
       "alt": "Wedding moment",
       "caption": "An unforced moment kept inside the larger story."
-    },
-    {
-      "id": "commercial-overhead",
-      "genre": "commercial-brand",
-      "subgenre": "product",
-      "project": "Safeboard product system",
-      "src": "assets/concept/commercial-01.webp",
-      "alt": "Safeboard product viewed from above",
-      "caption": "A clean overhead view built for product recognition."
-    },
-    {
-      "id": "commercial-detail",
-      "genre": "commercial-brand",
-      "subgenre": "detail",
-      "project": "Safeboard product system",
-      "src": "assets/concept/commercial-03.webp",
-      "alt": "Safeboard edge detail",
-      "caption": "Technical detail that explains material and construction."
-    },
-    {
-      "id": "commercial-grouping",
-      "genre": "commercial-brand",
-      "subgenre": "product-group",
-      "project": "Safeboard product system",
-      "src": "assets/concept/commercial-05.webp",
-      "alt": "Safeboard product grouping",
-      "caption": "A grouped system view for catalog and campaign use."
     }
   ]
 }
