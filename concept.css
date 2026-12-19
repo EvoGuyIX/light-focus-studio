@@ -116,3 +116,11 @@ footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:5vw;padding:64px 5vw;b
 .portfolio-item.is-targeted{outline:3px solid var(--rust);outline-offset:-3px}
 .portfolio-error,.portfolio-noscript{padding:8vh 8vw;color:var(--muted)}
 @media(max-width:800px){.portfolio-slide .portfolio-link{height:62vw;min-height:270px}.gallery-commercial figure:nth-child(n){grid-column:auto;grid-row:auto}.portfolio-intro{padding:11vh 24px 7vh}.portfolio-intro h1{font-size:54px}.portfolio-filters{margin-top:38px}.portfolio-grid{grid-template-columns:1fr;padding:12px 14px 10vh}.portfolio-item,.portfolio-item:nth-child(3n){grid-column:auto}.portfolio-item a{grid-template-rows:70vw auto}}
+
+/* Stronger card-title hierarchy: one measured step, not a redesign */
+.service h3{font-size:clamp(29px,2.65vw,40px);font-weight:500}
+.addon-row h3{font-size:clamp(29px,2.25vw,34px);font-weight:500}
+.motion-grid h3{font-size:clamp(31px,3vw,45px);font-weight:500}
+.step h3{font-size:clamp(31px,2.45vw,36px);font-weight:500;line-height:1.05}
+.portfolio-item-meta strong{font-size:clamp(25px,2vw,30px);font-weight:500}
+@media(max-width:800px){.service h3{font-size:32px}.addon-row h3{font-size:31px}.motion-grid h3{font-size:36px}.step h3{font-size:32px}}
