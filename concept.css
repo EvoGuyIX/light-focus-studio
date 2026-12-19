@@ -120,3 +120,9 @@ footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:5vw;padding:64px 5vw;b
 .step h3{font-size:clamp(31px,2.45vw,36px);font-weight:500;line-height:1.05}
 .portfolio-item-meta strong{font-size:clamp(25px,2vw,30px);font-weight:500}
 @media(max-width:800px){.service h3{font-size:32px}.addon-row h3{font-size:31px}.motion-grid h3{font-size:36px}.step h3{font-size:32px}}
+
+/* Live backend portfolio states */
+.portfolio-status{margin:0;padding:32px 8vw;color:var(--muted);font-size:13px}
+.gallery>.portfolio-status{grid-column:1/-1;padding:8vh 3vw}
+.portfolio-item:first-child.is-featured{grid-column:span 12}
+@media(max-width:800px){.portfolio-item:first-child.is-featured{grid-column:auto}.portfolio-status{padding:26px 24px}}
