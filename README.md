@@ -2,7 +2,7 @@
 
 Static concept site for `lightandfocusstudio.com`.
 
-The homepage uses approved Light & Focus Studio portfolio photography, including the Breaker Drive sunset and twilight exterior photographs and the edited living-room interior.
+The homepage uses the approved Breaker Drive sunset and twilight photographs alongside the selected colorful-kitchen and blue-kitchen images.
 
 ## Preview
 
