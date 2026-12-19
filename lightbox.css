@@ -1,0 +1,42 @@
+/* Portfolio image viewer and progressive gallery controls */
+.portfolio-image-link{display:block;min-width:0;overflow:hidden;background:#d9d4ca;color:inherit;text-decoration:none;cursor:zoom-in}
+.portfolio-item>.portfolio-image-link{display:block;grid-template-rows:none;height:min(50vw,760px)}
+.portfolio-image-link img{transition:transform .7s ease}
+.portfolio-item:hover>.portfolio-image-link img,.portfolio-image-link:hover img{transform:scale(1.02)}
+.portfolio-item>.portfolio-item-meta{height:auto}
+.portfolio-item .portfolio-service-link{display:inline-block;height:auto;justify-self:start;margin-top:8px;border-bottom:1px solid currentColor;padding:0 0 4px;color:var(--rust);font-size:11px;letter-spacing:.04em;text-decoration:none}
+.portfolio-item .portfolio-service-link:hover{color:var(--ink)}
+.portfolio-error>p,.portfolio-status>p{margin:0}
+.portfolio-retry{margin-top:16px;border:1px solid currentColor;border-radius:999px;padding:9px 15px;background:transparent;color:inherit;font:600 11px "DM Sans",sans-serif;cursor:pointer}
+.portfolio-retry:hover{background:var(--ink);color:var(--paper)}
+.has-portfolio-lightbox{overflow:hidden}
+.portfolio-lightbox[hidden]{display:none}
+.portfolio-lightbox{position:fixed;z-index:1000;inset:0;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;grid-template-rows:72px minmax(0,1fr) auto;place-items:center;background:rgba(10,11,9,.97);color:#f5f1e9;isolation:isolate}
+.portfolio-lightbox-stage{grid-column:2;grid-row:1/3;display:grid;width:100%;height:100%;place-items:center;padding:28px 30px 12px;cursor:zoom-out}
+.portfolio-lightbox-image{width:auto;max-width:100%;height:auto;max-height:calc(100svh - 155px);object-fit:contain;box-shadow:0 24px 80px #0008;animation:portfolio-lightbox-in .22s ease-out}
+.portfolio-lightbox-close,.portfolio-lightbox-previous,.portfolio-lightbox-next{border:1px solid #ffffff42;background:#141613b8;color:inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.portfolio-lightbox-close:hover,.portfolio-lightbox-previous:hover,.portfolio-lightbox-next:hover{border-color:#fff;background:#fff;color:#111;transform:translateY(-1px)}
+.portfolio-lightbox-close:focus-visible,.portfolio-lightbox-previous:focus-visible,.portfolio-lightbox-next:focus-visible,.portfolio-lightbox-service:focus-visible,.portfolio-image-link:focus-visible,.portfolio-service-link:focus-visible,.portfolio-retry:focus-visible{outline:3px solid #f0bb63;outline-offset:3px}
+.portfolio-lightbox-close{position:absolute;z-index:2;top:20px;right:20px;border-radius:999px;padding:10px 16px;font:600 11px "DM Sans",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.portfolio-lightbox-previous,.portfolio-lightbox-next{grid-row:2;width:46px;height:46px;border-radius:50%;font:22px "DM Sans",sans-serif}
+.portfolio-lightbox-previous{grid-column:1}.portfolio-lightbox-next{grid-column:3}
+.portfolio-lightbox-previous:disabled,.portfolio-lightbox-next:disabled{visibility:hidden}
+.portfolio-lightbox-info{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:auto minmax(180px,1fr) minmax(180px,1fr) auto;gap:24px;align-items:center;width:100%;padding:18px 28px 22px;border-top:1px solid #ffffff24;background:#10120f}
+.portfolio-lightbox-count{color:#9fa29a;font-size:10px;letter-spacing:.16em}
+.portfolio-lightbox-info h2{margin:0;font:400 clamp(17px,2vw,24px)/1.2 "Manrope",sans-serif;letter-spacing:-.025em}
+.portfolio-lightbox-info p{margin:0;color:#aeb1a9;font-size:11px;line-height:1.5}
+.portfolio-lightbox-service{color:#f0bb63;font-size:11px;text-decoration:none;white-space:nowrap}
+@keyframes portfolio-lightbox-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:800px){
+  .portfolio-item>.portfolio-image-link{height:70vw}
+  .portfolio-lightbox{grid-template-columns:54px minmax(0,1fr) 54px;grid-template-rows:58px minmax(0,1fr) auto}
+  .portfolio-lightbox-stage{grid-column:1/-1;grid-row:1/3;padding:66px 12px 12px}
+  .portfolio-lightbox-image{max-height:calc(100svh - 205px)}
+  .portfolio-lightbox-close{top:12px;right:12px}
+  .portfolio-lightbox-previous,.portfolio-lightbox-next{z-index:2;grid-row:2;width:40px;height:40px;background:#10120fdd}
+  .portfolio-lightbox-info{grid-template-columns:auto 1fr;gap:8px 14px;padding:14px 16px 18px}
+  .portfolio-lightbox-info h2{font-size:17px}
+  .portfolio-lightbox-info p{grid-column:2}
+  .portfolio-lightbox-service{grid-column:2;margin-top:4px;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.portfolio-lightbox-image,.portfolio-image-link img{animation:none;transition:none}}
